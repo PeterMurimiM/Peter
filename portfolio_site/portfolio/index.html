@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peter Murimi Mwangi — PhD Data Scientist & AI Researcher</title>
+  <meta name="description" content="Portfolio of Peter Murimi Mwangi — PhD Data Scientist, AI Researcher, and Machine Learning Engineer based in Kenya." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0d0f0e;
+      --ink-2: #3a3d3c;
+      --ink-3: #6b706f;
+      --paper: #f5f2ec;
+      --paper-2: #ede8de;
+      --paper-3: #e2dbd0;
+      --accent: #1b4d3e;
+      --accent-2: #2d7a5f;
+      --accent-light: #c8e6da;
+      --warm: #b85c2c;
+      --serif: 'Fraunces', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+      --max: 1180px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(245,242,236,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--paper-3);
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      color: var(--ink-2);
+      text-decoration: none;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      font-size: 0.875rem;
+      background: var(--accent);
+      color: var(--paper) !important;
+      padding: 0.45rem 1.25rem;
+      border-radius: 100px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--accent-2) !important; transform: translateY(-1px); }
+
+    /* HAMBURGER */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { width: 22px; height: 1.5px; background: var(--ink); transition: all 0.3s; display: block; }
+
+    /* SECTIONS */
+    section { padding: 7rem 2rem; }
+    .container { max-width: var(--max); margin: 0 auto; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding-top: 80px;
+      background: var(--paper);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-shape {
+      position: absolute;
+      right: -120px; top: 50%;
+      transform: translateY(-50%);
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .hero-grid {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 5rem;
+      align-items: center;
+      width: 100%;
+    }
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 300;
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--ink-2);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+      font-weight: 300;
+    }
+    .hero-badges {
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+      margin-bottom: 2.5rem;
+    }
+    .badge {
+      font-size: 0.78rem;
+      background: var(--paper-2);
+      border: 1px solid var(--paper-3);
+      border-radius: 100px;
+      padding: 0.3rem 0.9rem;
+      color: var(--ink-2);
+      font-weight: 400;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--paper);
+      padding: 0.75rem 2rem;
+      border-radius: 100px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--accent-2); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-block;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      padding: 0.75rem 2rem;
+      border-radius: 100px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-outline:hover { background: var(--paper-2); transform: translateY(-2px); }
+
+    /* HERO PHOTO */
+    .hero-photo-wrap {
+      position: relative;
+    }
+    .hero-photo-frame {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      background: var(--paper-2);
+    }
+    .hero-photo-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-photo-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1rem;
+      background: linear-gradient(135deg, var(--paper-2) 0%, var(--accent-light) 100%);
+    }
+    .placeholder-icon {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .placeholder-icon svg { width: 40px; height: 40px; fill: var(--paper); }
+    .placeholder-label { font-size: 0.8rem; color: var(--ink-3); letter-spacing: 0.05em; text-align: center; padding: 0 1rem; }
+    .hero-photo-deco {
+      position: absolute;
+      bottom: -20px; right: -20px;
+      width: 120px; height: 120px;
+      border: 2px solid var(--accent-light);
+      border-radius: 16px;
+      z-index: -1;
+    }
+    .hero-stat-strip {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat-num {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+      line-height: 1;
+    }
+    .hero-stat-label { font-size: 0.75rem; color: var(--ink-3); letter-spacing: 0.05em; text-transform: uppercase; }
+
+    /* SECTION TITLES */
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+    h2 em { font-style: italic; color: var(--accent); font-weight: 300; }
+
+    /* ABOUT */
+    #about { background: var(--paper-2); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .about-photo-frame {
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 1/1;
+      background: var(--paper-3);
+    }
+    .about-photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .about-text p {
+      color: var(--ink-2);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+      font-weight: 300;
+    }
+    .about-facts {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .fact-card {
+      background: var(--paper);
+      border-radius: 12px;
+      padding: 1.25rem;
+      border: 1px solid var(--paper-3);
+    }
+    .fact-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .fact-title { font-weight: 500; font-size: 0.9rem; color: var(--ink); margin-bottom: 0.25rem; }
+    .fact-sub { font-size: 0.8rem; color: var(--ink-3); }
+
+    /* SKILLS */
+    #skills { background: var(--paper); }
+    .skills-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .skill-card {
+      background: var(--paper-2);
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid var(--paper-3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .skill-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(27,77,62,0.08); }
+    .skill-card-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .skill-card-icon svg { width: 24px; height: 24px; fill: var(--paper); }
+    .skill-card h3 {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .skill-tag {
+      font-size: 0.75rem;
+      background: var(--paper);
+      border: 1px solid var(--paper-3);
+      border-radius: 100px;
+      padding: 0.25rem 0.75rem;
+      color: var(--ink-2);
+    }
+
+    /* EXPERIENCE */
+    #experience { background: var(--paper-2); }
+    .timeline { position: relative; margin-top: 3rem; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px; bottom: 0;
+      width: 1px;
+      background: var(--paper-3);
+    }
+    .timeline-item {
+      padding-left: 2.5rem;
+      padding-bottom: 3rem;
+      position: relative;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -5px; top: 8px;
+      width: 11px; height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--paper-2);
+    }
+    .timeline-period {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      color: var(--accent-2);
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+    .timeline-item h3 {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .timeline-org {
+      font-size: 0.875rem;
+      color: var(--accent-2);
+      margin-bottom: 1rem;
+      font-weight: 400;
+    }
+    .timeline-desc {
+      font-size: 0.9rem;
+      color: var(--ink-2);
+      font-weight: 300;
+      line-height: 1.75;
+    }
+    .timeline-desc li { margin-bottom: 0.4rem; padding-left: 0.5rem; }
+
+    /* PROJECTS */
+    #projects { background: var(--paper); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .project-card {
+      background: var(--paper-2);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--paper-3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(27,77,62,0.1); }
+    .project-img {
+      aspect-ratio: 16/9;
+      background: var(--paper-3);
+      overflow: hidden;
+    }
+    .project-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .project-img-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .project-img-placeholder svg { width: 32px; height: 32px; opacity: 0.3; }
+    .project-img-placeholder span { font-size: 0.7rem; color: var(--ink-3); letter-spacing: 0.05em; }
+    .project-body { padding: 1.5rem; }
+    .project-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      background: var(--accent-light);
+      border-radius: 100px;
+      padding: 0.2rem 0.7rem;
+      margin-bottom: 0.75rem;
+    }
+    .project-body h3 {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+      line-height: 1.3;
+    }
+    .project-body p {
+      font-size: 0.875rem;
+      color: var(--ink-2);
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+    .project-link {
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .project-link svg { width: 14px; height: 14px; }
+    .project-link:hover { color: var(--accent-2); }
+
+    /* EDUCATION */
+    #education { background: var(--paper-2); }
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .edu-card {
+      background: var(--paper);
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid var(--paper-3);
+      position: relative;
+      overflow: hidden;
+    }
+    .edu-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--accent);
+    }
+    .edu-degree {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+    .edu-school {
+      font-size: 0.9rem;
+      color: var(--accent-2);
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+    .edu-period { font-size: 0.8rem; color: var(--ink-3); margin-bottom: 1rem; }
+    .edu-detail { font-size: 0.875rem; color: var(--ink-2); font-weight: 300; line-height: 1.7; }
+
+    /* CERTIFICATIONS */
+    #certifications { background: var(--paper); }
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .cert-card {
+      background: var(--paper-2);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid var(--paper-3);
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: transform 0.15s;
+    }
+    .cert-card:hover { transform: translateY(-3px); }
+    .cert-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    .cert-name { font-size: 0.875rem; color: var(--ink); font-weight: 500; line-height: 1.4; }
+    .cert-issuer { font-size: 0.78rem; color: var(--ink-3); margin-top: 0.2rem; }
+
+    /* CONTACT */
+    #contact { background: var(--accent); }
+    #contact .section-label { color: var(--accent-light); }
+    #contact h2 { color: var(--paper); }
+    #contact h2 em { color: var(--accent-light); }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+    .contact-info p {
+      color: rgba(245,242,236,0.75);
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+    .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: var(--paper);
+    }
+    .contact-item-icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-item-icon svg { width: 18px; height: 18px; fill: var(--paper); }
+    .contact-item-text span { display: block; font-size: 0.75rem; color: var(--accent-light); margin-bottom: 0.1rem; letter-spacing: 0.05em; }
+    .contact-item-text a { color: var(--paper); text-decoration: none; font-size: 0.9rem; }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label { font-size: 0.8rem; color: var(--accent-light); letter-spacing: 0.05em; text-transform: uppercase; }
+    .form-group input,
+    .form-group textarea {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+      color: var(--paper);
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(245,242,236,0.35); }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.12); }
+    .form-group textarea { min-height: 130px; resize: vertical; }
+    .btn-send {
+      background: var(--paper);
+      color: var(--accent);
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 100px;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      align-self: flex-start;
+    }
+    .btn-send:hover { background: var(--accent-light); transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      color: rgba(245,242,236,0.5);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.8rem;
+    }
+    footer a { color: rgba(245,242,236,0.7); text-decoration: none; }
+
+    /* SCROLL ANIMATIONS */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* MOBILE */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-photo-wrap { order: -1; max-width: 320px; margin: 0 auto; }
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: fixed; top: 64px; left: 0; right: 0;
+        background: var(--paper);
+        padding: 2rem;
+        border-bottom: 1px solid var(--paper-3);
+        gap: 1.5rem;
+        z-index: 99;
+      }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 5rem 1.25rem; }
+      h1 { font-size: 2.5rem; }
+      .hero-stat-strip { gap: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">Peter Mwangi</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger" role="button" aria-label="Toggle menu" tabindex="0">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-shape"></div>
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="hero-eyebrow">PhD Data Scientist · AI Researcher · Nairobi, Kenya</p>
+        <h1>Turning data<br>into <em>decisive</em><br>intelligence.</h1>
+        <p class="hero-sub">I build machine learning systems, evaluate AI at scale, and lead research teams that push the frontier. Seven years of applied science — from annotating millions of records to briefing C-suite on model outcomes.</p>
+        <div class="hero-badges">
+          <span class="badge">Machine Learning</span>
+          <span class="badge">LLM Evaluation</span>
+          <span class="badge">NLP</span>
+          <span class="badge">Data Engineering</span>
+          <span class="badge">AI Benchmarking</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary">View My Work</a>
+          <a href="Peter_Murimi_Mwangi_Resume.docx" download class="btn-outline">Download CV</a>
+        </div>
+      </div>
+
+      <div class="hero-photo-wrap">
+        <div class="hero-photo-frame">
+          <!-- REPLACE src with your actual photo path -->
+          <img src="images/prifile.jpeg" alt="Peter Murimi Mwangi" 
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="hero-photo-placeholder" style="display:none;">
+            <div class="placeholder-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v2h20v-2c0-3.3-6.7-5-10-5z"/></svg>
+            </div>
+            <p class="placeholder-label">Replace with your photo:<br><code>images/profile.jpg</code></p>
+          </div>
+        </div>
+        <div class="hero-photo-deco"></div>
+
+        <div class="hero-stat-strip">
+          <div class="hero-stat">
+            <span class="hero-stat-num">7+</span>
+            <span class="hero-stat-label">Years Exp.</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">PhD</span>
+            <span class="hero-stat-label">Data Science</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">3</span>
+            <span class="hero-stat-label">Research Pubs.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <div class="about-photo-frame reveal">
+            <!-- REPLACE with a second/different photo if desired -->
+            <img src="images/about.png" alt="Peter at work"
+                 onerror="this.outerHTML='<div style=\'width:100%;height:100%;background:var(--accent-light);display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:0.8rem;padding:2rem;text-align:center;\'>Replace: images/about.jpg</div>'" />
+          </div>
+        </div>
+        <div class="about-text reveal">
+          <p class="section-label">About Me</p>
+          <h2>Research rigor.<br><em>Real-world impact.</em></h2>
+          <p>I'm a PhD-trained Data Scientist who built his career at the intersection of academic rigour and applied machine learning. My work spans the full research-to-deployment pipeline: from designing annotation frameworks and curating training datasets to building production ML models and translating results for executive audiences.</p>
+          <p>Currently based in Nakuru / Gilgil, Kenya, I work remotely with research teams and AI companies worldwide, contributing to model evaluation, benchmark creation, and data science strategy.</p>
+          <p>I care deeply about reproducible science, explainable AI, and the responsible development of systems that work for everyone — including low-resource language communities.</p>
+          <div class="about-facts">
+            <div class="fact-card">
+              <div class="fact-icon">🎓</div>
+              <div class="fact-title">Kenyatta University</div>
+              <div class="fact-sub">PhD, Data Science · 2023</div>
+            </div>
+            <div class="fact-card">
+              <div class="fact-icon">🏫</div>
+              <div class="fact-title">Laikipia University</div>
+              <div class="fact-sub">BSc Computer Science · 2016</div>
+            </div>
+            <div class="fact-card">
+              <div class="fact-icon">📍</div>
+              <div class="fact-title">Nakuru, Kenya</div>
+              <div class="fact-sub">Remote-first · Available worldwide</div>
+            </div>
+            <div class="fact-card">
+              <div class="fact-icon">✍️</div>
+              <div class="fact-title">Published Researcher</div>
+              <div class="fact-sub">First-author peer-reviewed papers</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Expertise</p>
+        <h2>What I bring<br>to the <em>table.</em></h2>
+      </div>
+      <div class="skills-layout">
+        <div class="skill-card reveal">
+          <div class="skill-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M9.5 3H5a2 2 0 0 0-2 2v4.5a2 2 0 0 0 2 2h4.5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm9.5 0h-4.5a2 2 0 0 0-2 2v4.5a2 2 0 0 0 2 2H19a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM9.5 12.5H5a2 2 0 0 0-2 2V19a2 2 0 0 0 2 2h4.5a2 2 0 0 0 2-2v-4.5a2 2 0 0 0-2-2zm6.75.5a4.25 4.25 0 1 1 0 8.5 4.25 4.25 0 0 1 0-8.5z"/></svg>
+          </div>
+          <h3>Machine Learning & AI</h3>
+          <p style="font-size:0.875rem;color:var(--ink-2);font-weight:300;line-height:1.7;">Building and evaluating end-to-end ML systems — from feature engineering and model selection to fine-tuning and deployment.</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Scikit-learn</span>
+            <span class="skill-tag">Hugging Face</span>
+            <span class="skill-tag">LLM Evaluation</span>
+            <span class="skill-tag">NLP</span>
+            <span class="skill-tag">Benchmark Design</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 17.93V18a1 1 0 0 0-2 0v1.93A8.001 8.001 0 0 1 4.07 13H6a1 1 0 0 0 0-2H4.07A8.001 8.001 0 0 1 11 4.07V6a1 1 0 0 0 2 0V4.07A8.001 8.001 0 0 1 19.93 11H18a1 1 0 0 0 0 2h1.93A8.001 8.001 0 0 1 13 19.93z"/></svg>
+          </div>
+          <h3>Data Engineering & Analytics</h3>
+          <p style="font-size:0.875rem;color:var(--ink-2);font-weight:300;line-height:1.7;">Designing pipelines that ingest, clean, and transform millions of records into decision-ready intelligence.</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Python / Pandas</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">Power BI</span>
+            <span class="skill-tag">Tableau</span>
+            <span class="skill-tag">Excel Advanced</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M17.5 2h-11A4.5 4.5 0 0 0 2 6.5v11A4.5 4.5 0 0 0 6.5 22h11a4.5 4.5 0 0 0 4.5-4.5v-11A4.5 4.5 0 0 0 17.5 2zM8 16H6v-6h2v6zm-1-6.8a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zM18 16h-2v-3.5c0-.8-.7-1.5-1.5-1.5S13 11.7 13 12.5V16h-2v-6h2v.8c.6-.8 1.5-1.3 2.5-1.3C17 9.5 18 10.7 18 12.2V16z"/></svg>
+          </div>
+          <h3>AI Research & Annotation</h3>
+          <p style="font-size:0.875rem;color:var(--ink-2);font-weight:300;line-height:1.7;">Designing annotation guidelines, curating training corpora, and conducting model evaluation for generative AI systems.</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Labelbox</span>
+            <span class="skill-tag">Doccano</span>
+            <span class="skill-tag">Prompt Eval</span>
+            <span class="skill-tag">QA / Moderation</span>
+            <span class="skill-tag">RLHF Data</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 10.9 13 11.5 13 13h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+          </div>
+          <h3>Research & Technical Writing</h3>
+          <p style="font-size:0.875rem;color:var(--ink-2);font-weight:300;line-height:1.7;">Publishing peer-reviewed papers, conducting systematic literature reviews, and communicating complex findings to diverse audiences.</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Literature Review</span>
+            <span class="skill-tag">Peer Review</span>
+            <span class="skill-tag">Academic Writing</span>
+            <span class="skill-tag">Experiment Design</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          </div>
+          <h3>Team Leadership</h3>
+          <p style="font-size:0.875rem;color:var(--ink-2);font-weight:300;line-height:1.7;">Managing cross-functional analyst and data science teams, setting up agile workflows, and mentoring junior researchers.</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Team Management</span>
+            <span class="skill-tag">Mentorship</span>
+            <span class="skill-tag">Agile/Sprints</span>
+            <span class="skill-tag">Stakeholder Comms</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+          </div>
+          <h3>Dev Tools & Version Control</h3>
+          <p style="font-size:0.875rem;color:var(--ink-2);font-weight:300;line-height:1.7;">Maintaining reproducible, well-documented codebases with best-practice versioning, notebooks, and CI workflows.</p>
+          <div class="skill-tags">
+            <span class="skill-tag">GitHub</span>
+            <span class="skill-tag">Jupyter Notebook</span>
+            <span class="skill-tag">VS Code</span>
+            <span class="skill-tag">Google Colab</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Career</p>
+        <h2>Seven years of<br><em>applied science.</em></h2>
+      </div>
+      <div class="timeline reveal">
+        <div class="timeline-item">
+          <p class="timeline-period">2020 – Present</p>
+          <h3>Senior Data Scientist & AI Evaluation Lead</h3>
+          <p class="timeline-org">Independent Consulting / Contract Research · Remote, Kenya</p>
+          <ul class="timeline-desc">
+            <li>Designed end-to-end ML pipelines processing millions of records, reducing data-preparation time by 40% via automated validation.</li>
+            <li>Built and deployed classification, regression, and clustering models averaging 15% F1-score improvement over baselines.</li>
+            <li>Created annotation guidelines for 5 large-scale datasets (50k–200k samples), standardising inter-annotator kappa above 0.85.</li>
+            <li>Evaluated generative AI outputs for factual accuracy and reasoning quality; findings informed fine-tuning cycles across multiple projects.</li>
+            <li>Delivered Power BI and Tableau dashboards to C-suite, cutting decision-turnaround time by 30%.</li>
+            <li>Led a team of six analysts and junior data scientists; introduced agile sprints that lifted throughput by 25%.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <p class="timeline-period">2017 – 2020</p>
+          <h3>Data Science Researcher & Lecturer</h3>
+          <p class="timeline-org">Laikipia University / Kenyatta University · Nakuru & Nairobi</p>
+          <ul class="timeline-desc">
+            <li>Supervised 12 undergraduate and 4 postgraduate ML and NLP research projects.</li>
+            <li>Delivered graduate courses in Data Mining, Statistical Inference, and Machine Learning — rated 4.6/5.0 by students.</li>
+            <li>Published first-author peer-reviewed papers on predictive modelling and AI evaluation methodology.</li>
+            <li>Designed evaluation rubrics for student ML models, adopted department-wide.</li>
+            <li>Collaborated with industry partners to apply academic data science to real business datasets.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Selected Work</p>
+        <h2>Projects that<br><em>moved the needle.</em></h2>
+      </div>
+      <div class="projects-grid">
+
+        <div class="project-card reveal">
+          <div class="project-img">
+            <!-- REPLACE src: images/project1.jpg -->
+            <img src="images/oth.jpg" alt="LLM Evaluation Framework"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="project-img-placeholder" style="display:none; background:var(--accent-light);">
+              <svg viewBox="0 0 24 24" fill="var(--accent)"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
+              <span>images/project1.jpg</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-tag">AI Evaluation</span>
+            <h3>LLM Response Quality Evaluation Framework</h3>
+            <p>Multi-dimensional rubric assessing LLM outputs across factuality, coherence, and task completion — applied to 30,000+ prompt-response pairs. Python tooling automated 60% of manual review while maintaining 91% human-level agreement.</p>
+            <a href="#" class="project-link">View details <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-img">
+            <!-- REPLACE src: images/project2.jpg -->
+            <img src="images/agri.jpg" alt="Agricultural Yield Prediction"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="project-img-placeholder" style="display:none; background:var(--accent-light);">
+              <svg viewBox="0 0 24 24" fill="var(--accent)"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+              <span>images/project2.jpg</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-tag">ML · Analytics</span>
+            <h3>Predictive Analytics Platform for Agricultural Yield</h3>
+            <p>Random Forest model trained on 1.2M historical records forecasting maize yield by region. Achieved 12% RMSE improvement over the government baseline. Power BI suite adopted by three county governments.</p>
+            <a href="#" class="project-link">View details <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-img">
+            <!-- REPLACE src: images/project3.jpg -->
+            <img src="images/afri.jpg" alt="Swahili NLP Benchmark"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="project-img-placeholder" style="display:none; background:var(--accent-light);">
+              <svg viewBox="0 0 24 24" fill="var(--accent)"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>
+              <span>images/project3.jpg</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <span class="project-tag">NLP · Research</span>
+            <h3>Benchmark Dataset for Kenyan-Language NLP</h3>
+            <p>Coordinated annotation of a 15,000-sentence Swahili benchmark corpus. Authored labeling guidelines and QA protocols. Dataset released on GitHub and cited in two subsequent academic papers.</p>
+            <a href="#" class="project-link">View on GitHub <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Education</p>
+        <h2>Academic<br><em>foundation.</em></h2>
+      </div>
+      <div class="edu-grid reveal">
+        <div class="edu-card">
+          <div class="edu-degree">Doctor of Philosophy — Data Science</div>
+          <div class="edu-school">Kenyatta University · Nairobi, Kenya</div>
+          <div class="edu-period">2019 – 2023</div>
+          <div class="edu-detail">Dissertation: Automated Evaluation Frameworks for Machine-Generated Text in Low-Resource Language Contexts. Research focus: ML evaluation, NLP benchmarking, human-AI interaction, annotation methodology.</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">Bachelor of Science — Computer Science</div>
+          <div class="edu-school">Laikipia University · Nyahururu, Kenya</div>
+          <div class="edu-period">2012 – 2016</div>
+          <div class="edu-detail">First-Class Honours. Final-year project: Predictive Modelling for Agricultural Data. Coursework in algorithms, databases, statistics, and software engineering.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Continuous Learning</p>
+        <h2>Certifications &<br><em>training.</em></h2>
+      </div>
+      <div class="certs-grid reveal">
+        <div class="cert-card">
+          <div class="cert-dot"></div>
+          <div>
+            <div class="cert-name">Machine Learning Specialization</div>
+            <div class="cert-issuer">Coursera / DeepLearning.AI — Andrew Ng</div>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-dot"></div>
+          <div>
+            <div class="cert-name">Applied Data Science with Python</div>
+            <div class="cert-issuer">University of Nairobi / Coursera</div>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-dot"></div>
+          <div>
+            <div class="cert-name">Data Analysis & Visualization — Power BI</div>
+            <div class="cert-issuer">Microsoft Learn</div>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-dot"></div>
+          <div>
+            <div class="cert-name">Introduction to Hugging Face Transformers</div>
+            <div class="cert-issuer">Hugging Face</div>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-dot"></div>
+          <div>
+            <div class="cert-name">GitHub Actions & Version Control for Data Science</div>
+            <div class="cert-issuer">GitHub Learning Lab</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Get in Touch</p>
+        <h2>Let's build something<br><em>extraordinary.</em></h2>
+      </div>
+      <div class="contact-layout reveal">
+        <div class="contact-info">
+          <p>Whether you're looking for an AI researcher, ML engineer, or expert annotator — I'd love to hear about your project. I'm available for contract research, consulting, and project-based collaboration.</p>
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              </div>
+              <div class="contact-item-text">
+                <span>Email</span>
+                <a href="mailto:petermurimimwangi@gmail.com">petermurimimwangi@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              </div>
+              <div class="contact-item-text">
+                <span>Phone / WhatsApp</span>
+                <a href="tel:+254728851211">+254 728 851 211</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+              </div>
+              <div class="contact-item-text">
+                <span>Location</span>
+                <a href="#">Nakuru / Gilgil, Kenya · Remote Worldwide</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="Jane Smith" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="jane@company.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Tell me about your project or opportunity…" required></textarea>
+          </div>
+          <button type="submit" class="btn-send" id="submitBtn">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Peter Murimi Mwangi · PhD Data Scientist & AI Researcher · <a href="mailto:petermurimimwangi@gmail.com">petermurimimwangi@gmail.com</a></p>
+  </footer>
+
+  <script>
+    // Mobile nav
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Contact form
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+      const subject = encodeURIComponent('Portfolio Enquiry from ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+      window.location.href = 'mailto:petermurimimwangi@gmail.com?subject=' + subject + '&body=' + body;
+      setTimeout(() => {
+        btn.textContent = 'Message sent ✓';
+        btn.style.background = '#c8e6da';
+      }, 800);
+    }
+
+    // Active nav on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navAs = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+    window.addEventListener('scroll', () => {
+      let cur = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) cur = s.id; });
+      navAs.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--accent)' : '';
+      });
+    });
+  </script>
+</body>
+</html>
